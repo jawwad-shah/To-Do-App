@@ -1,0 +1,277 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+:root {
+  --background: #f1f9f2;
+  --color: #1f3b28;
+  --aside-background: #d5ede0;
+  --section-background: #ffffff;
+  --ul-background: #e7f6ea;
+  --li-background: #c8e6c9;
+  --button-background: #66bb6a;
+  --hover: #4caf50;
+}
+body {
+  background-color: var(--background);
+  color: var(--color);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Splash Screen */
+.splash-screen {
+  height: 100vh;
+  background-color: var(--background);
+  line-height: 0.9;
+  animation: fadeOut 2s forwards;
+}
+.splash-intro {
+  text-align: center;
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.splash-intro h1 {
+  font-size: 4rem;
+}
+.sponsor {
+  height: 20vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.js {
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+/* Main Tag */
+.main {
+  display: none;
+}
+
+/* Aside */
+.aside {
+  flex: 1;
+  height: 100vh;
+  padding: 20px;
+  background-color: var(--aside-background);
+}
+
+/* Track Box */
+.intro {
+  line-height: 0.9;
+}
+.intro h1 {
+  font-size: 2.5rem;
+}
+.track-box {
+  margin: 20px 0px;
+  background-color: var(--background);
+  list-style-type: none;
+  padding: 10px;
+  border-radius: 5px;
+}
+.track-box li {
+  background-color: var(--li-background);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 5px 0;
+  padding: 15px;
+  border-radius: 3px;
+}
+.track-box li span {
+  height: 35px;
+  width: 35px;
+  background-color: var(--button-background);
+  color: var(--color);
+  display: flex;
+  justify-content: center;
+  border-radius: 20px;
+  align-items: center;
+}
+.progress-bar {
+  background-color: var(--hover);
+  height: 10px;
+  border-radius: 20px;
+  margin: 0px 5px 0px 0px;
+  width: 80%;
+}
+.initial-progress {
+  transition: all 0.5s ease;
+  background-color: var(--color);
+  z-index: 1;
+  height: 10px;
+  border-radius: 20px;
+}
+/* input + add button */
+.header {
+  background-color: var(--color);
+  padding: 5px 10px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 20px;
+}
+.input {
+  font-size: 1.3rem;
+  width: 95%;
+  padding: 15px 20px;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: var(--background);
+}
+.add-btn {
+  font-size: 1.1rem;
+  border: none;
+  background-color: var(--button-background);
+  color: var(--background);
+  height: 40px;
+  width: 40px;
+  border-radius: 100%;
+  cursor: pointer;
+}
+
+/* Task Container + Task Item  */
+.todo-container {
+  margin: 10px 20px;
+  border-radius: 5px;
+  list-style-type: none;
+}
+.todo-container li {
+  background-color: var(--li-background);
+  margin: 5px 0px;
+  border-radius: 3px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.todo-container li span {
+  width: 80%;
+  margin: 0px 15px;
+}
+.todo-container li button {
+  background-color: var(--button-background);
+  border: none;
+  color: var(--color);
+  padding: 10px 15px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.5s ease;margin: 0px 5px;
+}
+.todo-container li button:hover {
+  background-color: var(--color);
+  color: var(--background);
+}
+
+/* delete Model */
+.confirmation {
+  background-color: var(--aside-background);
+  border-radius: 5px;
+  text-align: center;
+  position: fixed;
+  top: 50%;
+  right: 50%;
+  padding: 15px 20px;
+  transform: translate(50%, -50%);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  display: none;
+}
+.confirmation button {
+  background-color: var(--button-background);
+  margin: 5px 3px;
+  padding: 8px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: none;
+}
+.section {
+  flex: 3;
+}
+
+/* Toast  */
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  left: 10px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.toast {
+  background-color: var(--color);
+  color: var(--aside-background);
+  padding: 12px 20px;
+  margin-bottom: 10px;
+  border-left: 5px solid #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  min-width: 220px;
+}
+.toast-container.none {
+  display: none;
+}
+
+.toggle {
+  display: none;
+}
+
+@media only screen and (max-width: 768px) {
+  .aside {
+    width: 80%;
+    position: absolute;
+    transition: transform 0.5s ease;
+  }
+  .confirmation {
+    border-radius: 3px;
+    padding: 10px 15px;
+  }
+  .confirmation button {
+    margin: 10px 0;
+    padding: 8px 10px;
+  }
+
+  .aside.collapsed {
+    transform: translateX(-100%);
+  }
+
+  .toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 5px;
+    transform: translateX(-50%);
+    z-index: 1;
+    display: block;
+  }
+
+  .toggleBtn {
+    color: var(--color);
+    border: none;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    border-radius: 50%;
+    background-color: var(--hover);
+    font-size: 3.5rem;
+  }
+}
